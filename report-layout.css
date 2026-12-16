@@ -1,0 +1,106 @@
+/* ZFLA | Visor ampliado del informe. Se carga después de styles.css. */
+
+/* La portada conserva su identidad, pero ocupa menos altura. */
+.header-inner { min-height: 72px; }
+.hero-inner { min-height: 220px; padding-block: 24px; }
+.hero h1 { font-size: clamp(2rem, 3.5vw, 3.15rem); }
+.hero-description { margin-top: 10px; }
+.hero-link { margin-top: 16px; padding: 9px 16px; }
+
+/* El informe no hereda el máximo ancho de la portada. */
+.dashboard.container {
+  width: calc(100% - 40px);
+  max-width: none;
+  margin-inline: auto;
+  padding-block: 24px 30px;
+  scroll-margin-top: 12px;
+}
+.section-heading { margin-bottom: 12px; }
+.report-container {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+  overflow: visible;
+}
+.report-toolbar {
+  min-height: 40px;
+  padding: 4px 0 8px;
+  border: 0;
+  background: #ffffff;
+}
+
+/* El navegador entrega el ancho real al iframe. No hay zoom CSS. */
+.report-viewport {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  background: #ffffff;
+}
+.report-stage {
+  position: relative;
+  width: 100%;
+  min-width: var(--report-min-width, 760px);
+  min-height: 0;
+  /* El cálculo JS sustituye este alto inicial al cargar. */
+  height: 500px;
+  overflow: hidden;
+}
+#powerbi-report {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+  transform: none;
+}
+
+/* Pantalla completa: reserva espacio real para la barra de herramientas. */
+.report-container:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+.report-container:fullscreen .report-toolbar,
+.report-container:fullscreen .toolbar-status { flex: 0 0 auto; }
+.report-container:fullscreen .report-viewport {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.report-container:fullscreen .report-stage { min-width: 0; }
+
+/* En móvil se conserva la legibilidad del informe de escritorio. */
+@media (max-width: 800px) {
+  .dashboard.container { width: calc(100% - 20px); padding-block: 18px 24px; }
+  .hero-inner { min-height: 210px; }
+  .report-toolbar { justify-content: flex-end; }
+  .toolbar-label { display: none; }
+}
+@media (max-width: 520px) {
+  .hero-inner { min-height: 210px; padding-block: 22px; }
+  .section-heading { gap: 10px; }
+  .section-heading h2 { font-size: 1.25rem; }
+  .section-heading p { font-size: 12px; }
+  .cutoff { display: block; }
+  .cutoff::before { content: ""; }
+  .tool-button { font-size: 11px; padding-inline: 7px; }
+  .report-container:fullscreen { padding: 4px; }
+  .source { font-size: 11px; }
+}
